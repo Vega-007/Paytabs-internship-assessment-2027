@@ -1,0 +1,17 @@
+server:
+  port: ${CARD_PROCESSOR_PORT:8081}
+
+spring:
+  application:
+    name: card-processor
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+app:
+  internal:
+    service-key: ${INTERNAL_SERVICE_KEY:paytabs-poc-internal-dev-key}
+
+logging:
+  level:
+    com.paytabs.processor: INFO

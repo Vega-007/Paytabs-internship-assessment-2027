@@ -1,0 +1,91 @@
+=== PayTabs Banking System Live E2E Verification ===
+All three applications are UP!
+
+--- 1. Health System 1 ---
+{"service":"transaction-router","status":"UP"}
+HTTP_STATUS:200
+
+--- 2. Health System 2 ---
+{"service":"card-processor","status":"UP"}
+HTTP_STATUS:200
+
+--- 3. Frontend HTTP 200 Check ---
+HTTP/1.1 200 OK
+Vary: Origin
+Content-Type: text/html
+Cache-Control: no-cache
+Etag: W/"269-/ykqI6VaOOK3aJI24VIx5WnE6Pk"
+Date: Tue, 01 Dec 2026 15:24:59 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+
+HTTP_STATUS:200
+
+--- 4. Withdraw Success (John Doe 200.00) ---
+{"status":"SUCCESS","respCode":"00","balance":800.00,"message":"Transaction successful","transactionId":"TXN-587CEB8D"}
+HTTP_STATUS:200
+
+--- 5. Topup Success (John Doe 100.00) ---
+{"status":"SUCCESS","respCode":"00","balance":900.00,"message":"Transaction successful","transactionId":"TXN-CB63FE0C"}
+HTTP_STATUS:200
+
+--- 6. Invalid Card (05) ---
+{"status":"FAILED","respCode":"05","message":"Invalid card","transactionId":"TXN-C7FEB49A"}
+HTTP_STATUS:404
+
+--- 7. Invalid PIN (06) ---
+{"status":"FAILED","respCode":"06","message":"Invalid PIN","transactionId":"TXN-740B9543"}
+HTTP_STATUS:401
+
+--- 8. Insufficient Balance (99) ---
+{"status":"FAILED","respCode":"99","message":"Insufficient balance","transactionId":"TXN-8B28B3FA"}
+HTTP_STATUS:422
+
+--- 9. Blocked Card (CARD_BLOCKED) ---
+{"status":"FAILED","respCode":"CARD_BLOCKED","message":"Card is blocked","transactionId":"TXN-75CF1351"}
+HTTP_STATUS:403
+
+--- 10. Unsupported Card Range (CARD_RANGE_UNSUPPORTED) ---
+{"status":"FAILED","respCode":"CARD_RANGE_UNSUPPORTED","message":"Card range not supported","transactionId":"TXN-368879D2"}
+HTTP_STATUS:400
+
+--- 11. Unauthenticated Admin Request Rejected (401) ---
+{"status":"FAILED","respCode":"UNAUTHORIZED","message":"Authentication required"}
+HTTP_STATUS:401
+
+--- 12. Customer Own Balance ---
+{"cardHolder":"John Doe","maskedCardNumber":"4123 **** **** 2345","balance":900.00,"status":"ACTIVE"}
+HTTP_STATUS:200
+
+--- 13. Customer Top-Up via System 1 -> System 2 ---
+{"status":"SUCCESS","respCode":"00","balance":1050.00,"message":"Transaction successful","transactionId":"TXN-ABA1E466"}
+HTTP_STATUS:200
+
+--- 14. Customer Top-Up Another Customer Card Rejected (403) ---
+{"status":"FAILED","respCode":"FORBIDDEN","message":"You are not authorized to initiate top-ups for another customer's card"}
+HTTP_STATUS:403
+
+--- 15. Customer Accessing Admin API Rejected (403) ---
+{"status":"FAILED","respCode":"FORBIDDEN","message":"Access denied for your role"}
+HTTP_STATUS:403
+
+--- 16. Super Admin Dashboard ---
+{"totalTransactions":12,"successfulTransactions":6,"failedTransactions":6,"totalSuccessfulAmount":4350.00,"totalWithdrawAmount":400.00,"totalTopupAmount":3950.00,"successRate":50.0,"recentTransactions":[{"transactionId":"TXN-ABA1E466","cardNumber":"4123 **** **** 2345","maskedCardNumber":"4123 **** **** 2345","type":"topup","amount":150.00,"status":"SUCCESS","timestamp":"2026-12-01T15:24:59.603473Z","responseCode":"00","message":"Transaction successful"},{"transactionId":"TXN-368879D2","cardNumber":"5123 **** **** 2345","maskedCardNumber":"5123 **** **** 2345","type":"withdraw","amount":50.00,"status":"FAILED","timestamp":"2026-12-01T15:24:59.273738Z","responseCode":"CARD_RANGE_UNSUPPORTED","message":"Card range not supported"},{"transactionId":"TXN-75CF1351","cardNumber":"4000 **** **** 9012","maskedCardNumber":"4000 **** **** 9012","type":"withdraw","amount":50.00,"status":"FAILED","timestamp":"2026-12-01T15:24:59.252716Z","responseCode":"CARD_BLOCKED","message":"Card is blocked"},{"transactionId":"TXN-8B28B3FA","cardNumber":"4123 **** **** 2345","maskedCardNumber":"4123 **** **** 2345","type":"withdraw","amount":5000.00,"status":"FAILED","timestamp":"2026-12-01T15:24:59.239247Z","responseCode":"99","message":"Insufficient balance"},{"transactionId":"TXN-740B9543","cardNumber":"4123 **** **** 2345","maskedCardNumber":"4123 **** **** 2345","type":"withdraw","amount":50.00,"status":"FAILED","timestamp":"2026-12-01T15:24:59.223918Z","responseCode":"06","message":"Invalid PIN"},{"transactionId":"TXN-C7FEB49A","cardNumber":"4999 **** **** 9999","maskedCardNumber":"4999 **** **** 9999","type":"withdraw","amount":50.00,"status":"FAILED","timestamp":"2026-12-01T15:24:59.207798Z","responseCode":"05","message":"Invalid card"}],"statusBreakdown":{"SUCCESS":6,"FAILED":6},"typeBreakdown":{"withdraw":8,"topup":4}}
+HTTP_STATUS:200
+
+--- 17. Super Admin Search Card 5123456789012345 (Unsupported Range Logged) ---
+[{"transactionId":"TXN-368879D2","cardNumber":"5123 **** **** 2345","maskedCardNumber":"5123 **** **** 2345","type":"withdraw","amount":50.00,"status":"FAILED","timestamp":"2026-12-01T15:24:59.273738Z","responseCode":"CARD_RANGE_UNSUPPORTED","message":"Card range not supported"}]
+HTTP_STATUS:200
+
+--- 18. Logout Revokes Token ---
+{"message":"Logged out successfully","status":"SUCCESS"}
+HTTP_STATUS:200
+
+--- 19. Revoked Token Rejected (401) ---
+{"status":"FAILED","respCode":"UNAUTHORIZED","message":"Authentication required"}
+HTTP_STATUS:401
+
+--- 20. System 2 Unavailable Graceful 503 ---
+{"status":"FAILED","respCode":"SYSTEM_UNAVAILABLE","message":"Card processor service is currently unavailable. Please try again later."}
+HTTP_STATUS:503

@@ -1,0 +1,97 @@
+[INFO] Scanning for projects...
+[INFO] Loaded 24706 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] -------------------< com.paytabs:transaction-router >-------------------
+[INFO] Building transaction-router 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ transaction-router ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ transaction-router ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ transaction-router ---
+[INFO] skip non existing resourceDirectory /Users/vishalyadav/Projects/Paytabs_Project-1_Banking_System/backend/transaction-router/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ transaction-router ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ transaction-router ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.paytabs.router.security.SecurityAuthorizationIntegrationTest
+20:50:50.387 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.paytabs.router.security.SecurityAuthorizationIntegrationTest]: SecurityAuthorizationIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+20:50:50.436 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.paytabs.router.TransactionRouterApplication for test class com.paytabs.router.security.SecurityAuthorizationIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.3)
+
+2026-12-01T20:50:50.599+05:30  INFO 13071 --- [transaction-router] [           main] r.s.SecurityAuthorizationIntegrationTest : Starting SecurityAuthorizationIntegrationTest using Java 21.0.13.1 with PID 13071 (started by vishalyadav in /Users/vishalyadav/Projects/Paytabs_Project-1_Banking_System/backend/transaction-router)
+2026-12-01T20:50:50.601+05:30  INFO 13071 --- [transaction-router] [           main] r.s.SecurityAuthorizationIntegrationTest : No active profile set, falling back to 1 default profile: "default"
+2026-12-01T20:50:51.726+05:30  INFO 13071 --- [transaction-router] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name customUserDetailsService
+2026-12-01T20:50:52.177+05:30  INFO 13071 --- [transaction-router] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-01T20:50:52.178+05:30  INFO 13071 --- [transaction-router] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-01T20:50:52.178+05:30  INFO 13071 --- [transaction-router] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-01T20:50:52.189+05:30  INFO 13071 --- [transaction-router] [           main] r.s.SecurityAuthorizationIntegrationTest : Started SecurityAuthorizationIntegrationTest in 1.71 seconds (process running for 2.072)
+2026-12-01T20:50:52.585+05:30  INFO 13071 --- [transaction-router] [           main] c.p.r.service.TransactionRouterService   : Routing topup transaction for 4123 **** **** 2345 amount=250.00 to System 2
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.366 s -- in com.paytabs.router.security.SecurityAuthorizationIntegrationTest
+[INFO] Running com.paytabs.router.integration.TransactionRouterHttpIntegrationTest
+2026-12-01T20:50:52.694+05:30  INFO 13071 --- [transaction-router] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.paytabs.router.integration.TransactionRouterHttpIntegrationTest]: TransactionRouterHttpIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-01T20:50:52.699+05:30  INFO 13071 --- [transaction-router] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.paytabs.router.TransactionRouterApplication for test class com.paytabs.router.integration.TransactionRouterHttpIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.3)
+
+2026-12-01T20:50:52.733+05:30  INFO 13071 --- [transaction-router] [           main] r.i.TransactionRouterHttpIntegrationTest : Starting TransactionRouterHttpIntegrationTest using Java 21.0.13.1 with PID 13071 (started by vishalyadav in /Users/vishalyadav/Projects/Paytabs_Project-1_Banking_System/backend/transaction-router)
+2026-12-01T20:50:52.733+05:30  INFO 13071 --- [transaction-router] [           main] r.i.TransactionRouterHttpIntegrationTest : No active profile set, falling back to 1 default profile: "default"
+2026-12-01T20:50:52.863+05:30  INFO 13071 --- [transaction-router] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-12-01T20:50:52.869+05:30  INFO 13071 --- [transaction-router] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-01T20:50:52.869+05:30  INFO 13071 --- [transaction-router] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.36]
+2026-12-01T20:50:52.885+05:30  INFO 13071 --- [transaction-router] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-01T20:50:52.885+05:30  INFO 13071 --- [transaction-router] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 152 ms
+2026-12-01T20:50:53.223+05:30  INFO 13071 --- [transaction-router] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name customUserDetailsService
+2026-12-01T20:50:53.289+05:30  INFO 13071 --- [transaction-router] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 49761 (http) with context path '/'
+2026-12-01T20:50:53.291+05:30  INFO 13071 --- [transaction-router] [           main] r.i.TransactionRouterHttpIntegrationTest : Started TransactionRouterHttpIntegrationTest in 0.574 seconds (process running for 3.174)
+2026-12-01T20:50:53.333+05:30  INFO 13071 --- [transaction-router] [o-auto-1-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-01T20:50:53.334+05:30  INFO 13071 --- [transaction-router] [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-01T20:50:53.334+05:30  INFO 13071 --- [transaction-router] [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+2026-12-01T20:50:53.348+05:30  INFO 13071 --- [transaction-router] [o-auto-1-exec-1] c.p.r.service.TransactionRouterService   : Routing withdraw transaction for 4123 **** **** 2345 amount=200.00 to System 2
+2026-12-01T20:50:53.383+05:30  INFO 13071 --- [transaction-router] [o-auto-1-exec-2] c.p.r.service.TransactionRouterService   : Routing withdraw transaction for 4123 **** **** 2345 amount=200.00 to System 2
+2026-12-01T20:50:53.390+05:30  WARN 13071 --- [transaction-router] [o-auto-1-exec-3] c.p.r.service.TransactionRouterService   : Declined unsupported card range for 5123 **** **** 2345
+2026-12-01T20:50:53.400+05:30  INFO 13071 --- [transaction-router] [o-auto-1-exec-4] c.p.r.service.TransactionRouterService   : Routing withdraw transaction for 4123 **** **** 2345 amount=50.00 to System 2
+2026-12-01T20:50:53.401+05:30 ERROR 13071 --- [transaction-router] [o-auto-1-exec-4] c.p.router.client.CardProcessorClient    : Failed to connect to card processor for 4123 **** **** 2345: I/O error on POST request for "http://127.0.0.1:49760/process": HTTP/1.1 header parser received no bytes
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.710 s -- in com.paytabs.router.integration.TransactionRouterHttpIntegrationTest
+[INFO] Running com.paytabs.router.service.TransactionRouterServiceTest
+2026-12-01T20:50:53.412+05:30  INFO 13071 --- [transaction-router] [           main] c.p.r.service.TransactionRouterService   : Routing withdraw transaction for 4123 **** **** 2345 amount=200.00 to System 2
+2026-12-01T20:50:53.415+05:30  WARN 13071 --- [transaction-router] [           main] c.p.r.service.TransactionRouterService   : Declined unsupported card range for 5123 **** **** 2345
+2026-12-01T20:50:53.417+05:30  WARN 13071 --- [transaction-router] [           main] c.p.r.service.TransactionRouterService   : Rejected transaction with invalid card format: ****2345
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.012 s -- in com.paytabs.router.service.TransactionRouterServiceTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  4.373 s
+[INFO] Finished at: 2026-12-01T20:50:53+05:30
+[INFO] ------------------------------------------------------------------------

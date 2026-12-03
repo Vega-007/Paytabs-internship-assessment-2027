@@ -1,0 +1,132 @@
+[INFO] Scanning for projects...
+[INFO] Loaded 24706 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] ---------------------< com.paytabs:card-processor >---------------------
+[INFO] Building card-processor 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ card-processor ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ card-processor ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ card-processor ---
+[INFO] skip non existing resourceDirectory /Users/vishalyadav/Projects/Paytabs_Project-1_Banking_System/backend/card-processor/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ card-processor ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ card-processor ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.paytabs.processor.security.PinHashServiceTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.029 s -- in com.paytabs.processor.security.PinHashServiceTest
+[INFO] Running com.paytabs.processor.controller.CardProcessorControllerIntegrationTest
+20:50:47.381 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.paytabs.processor.controller.CardProcessorControllerIntegrationTest]: CardProcessorControllerIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+20:50:47.429 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.paytabs.processor.CardProcessorApplication for test class com.paytabs.processor.controller.CardProcessorControllerIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.3)
+
+2026-12-01T20:50:47.601+05:30  INFO 13049 --- [card-processor] [           main] c.CardProcessorControllerIntegrationTest : Starting CardProcessorControllerIntegrationTest using Java 21.0.13.1 with PID 13049 (started by vishalyadav in /Users/vishalyadav/Projects/Paytabs_Project-1_Banking_System/backend/card-processor)
+2026-12-01T20:50:47.601+05:30  INFO 13049 --- [card-processor] [           main] c.CardProcessorControllerIntegrationTest : No active profile set, falling back to 1 default profile: "default"
+2026-12-01T20:50:47.951+05:30  WARN 13049 --- [card-processor] [           main] .s.s.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: 9de568a3-18d9-4c6a-8cb6-f179f82740d7
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-12-01T20:50:47.961+05:30  INFO 13049 --- [card-processor] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-12-01T20:50:48.162+05:30  INFO 13049 --- [card-processor] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-01T20:50:48.162+05:30  INFO 13049 --- [card-processor] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-01T20:50:48.162+05:30  INFO 13049 --- [card-processor] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-01T20:50:48.172+05:30  INFO 13049 --- [card-processor] [           main] c.CardProcessorControllerIntegrationTest : Started CardProcessorControllerIntegrationTest in 0.699 seconds (process running for 1.092)
+2026-12-01T20:50:48.586+05:30  INFO 13049 --- [card-processor] [           main] c.p.p.service.CardProcessingService      : Transaction TXN-5A9EFC41 succeeded (withdraw) for 4123 **** **** 2345 amount=200.00
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.3)
+
+2026-12-01T20:50:48.632+05:30  INFO 13049 --- [card-processor] [           main] c.CardProcessorControllerIntegrationTest : Starting CardProcessorControllerIntegrationTest using Java 21.0.13.1 with PID 13049 (started by vishalyadav in /Users/vishalyadav/Projects/Paytabs_Project-1_Banking_System/backend/card-processor)
+2026-12-01T20:50:48.632+05:30  INFO 13049 --- [card-processor] [           main] c.CardProcessorControllerIntegrationTest : No active profile set, falling back to 1 default profile: "default"
+2026-12-01T20:50:48.718+05:30  WARN 13049 --- [card-processor] [           main] .s.s.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: ed9da6e5-8cf4-4f70-b8da-f6334ebc5575
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-12-01T20:50:48.718+05:30  INFO 13049 --- [card-processor] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-12-01T20:50:48.757+05:30  INFO 13049 --- [card-processor] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-01T20:50:48.757+05:30  INFO 13049 --- [card-processor] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-01T20:50:48.757+05:30  INFO 13049 --- [card-processor] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-01T20:50:48.761+05:30  INFO 13049 --- [card-processor] [           main] c.CardProcessorControllerIntegrationTest : Started CardProcessorControllerIntegrationTest in 0.143 seconds (process running for 1.68)
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.3)
+
+2026-12-01T20:50:48.783+05:30  INFO 13049 --- [card-processor] [           main] c.CardProcessorControllerIntegrationTest : Starting CardProcessorControllerIntegrationTest using Java 21.0.13.1 with PID 13049 (started by vishalyadav in /Users/vishalyadav/Projects/Paytabs_Project-1_Banking_System/backend/card-processor)
+2026-12-01T20:50:48.783+05:30  INFO 13049 --- [card-processor] [           main] c.CardProcessorControllerIntegrationTest : No active profile set, falling back to 1 default profile: "default"
+2026-12-01T20:50:48.841+05:30  WARN 13049 --- [card-processor] [           main] .s.s.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: 56c2d966-6f0f-4f4e-8892-3e59346f13da
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-12-01T20:50:48.841+05:30  INFO 13049 --- [card-processor] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-12-01T20:50:48.877+05:30  INFO 13049 --- [card-processor] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-01T20:50:48.878+05:30  INFO 13049 --- [card-processor] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-01T20:50:48.878+05:30  INFO 13049 --- [card-processor] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-01T20:50:48.880+05:30  INFO 13049 --- [card-processor] [           main] c.CardProcessorControllerIntegrationTest : Started CardProcessorControllerIntegrationTest in 0.107 seconds (process running for 1.8)
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.578 s -- in com.paytabs.processor.controller.CardProcessorControllerIntegrationTest
+[INFO] Running com.paytabs.processor.service.CardProcessingServiceTest
+2026-12-01T20:50:48.898+05:30  WARN 13049 --- [card-processor] [           main] c.p.p.service.CardProcessingService      : Transaction TXN-AA76C1A3 rejected for 4123 **** **** 2345: invalid PIN
+2026-12-01T20:50:48.899+05:30  INFO 13049 --- [card-processor] [           main] c.p.p.service.CardProcessingService      : Transaction TXN-3CAB717C succeeded (topup) for 4123 **** **** 2345 amount=250.50
+2026-12-01T20:50:48.899+05:30  WARN 13049 --- [card-processor] [           main] c.p.p.service.CardProcessingService      : Transaction TXN-A9D16788 failed for 4999 **** **** 9999: invalid card
+2026-12-01T20:50:48.901+05:30  INFO 13049 --- [card-processor] [pool-3-thread-1] c.p.p.service.CardProcessingService      : Transaction TXN-20C3EF91 succeeded (withdraw) for 4123 **** **** 2345 amount=200.00
+2026-12-01T20:50:48.902+05:30  INFO 13049 --- [card-processor] [ool-3-thread-10] c.p.p.service.CardProcessingService      : Transaction TXN-2436F8B0 succeeded (withdraw) for 4123 **** **** 2345 amount=200.00
+2026-12-01T20:50:48.902+05:30  INFO 13049 --- [card-processor] [pool-3-thread-9] c.p.p.service.CardProcessingService      : Transaction TXN-44E21BFE succeeded (withdraw) for 4123 **** **** 2345 amount=200.00
+2026-12-01T20:50:48.902+05:30  INFO 13049 --- [card-processor] [pool-3-thread-7] c.p.p.service.CardProcessingService      : Transaction TXN-7075E961 succeeded (withdraw) for 4123 **** **** 2345 amount=200.00
+2026-12-01T20:50:48.902+05:30  INFO 13049 --- [card-processor] [pool-3-thread-8] c.p.p.service.CardProcessingService      : Transaction TXN-A394A519 succeeded (withdraw) for 4123 **** **** 2345 amount=200.00
+2026-12-01T20:50:48.902+05:30  WARN 13049 --- [card-processor] [pool-3-thread-6] c.p.p.service.CardProcessingService      : Transaction TXN-8654EA4E rejected for 4123 **** **** 2345: insufficient balance
+2026-12-01T20:50:48.902+05:30  WARN 13049 --- [card-processor] [pool-3-thread-5] c.p.p.service.CardProcessingService      : Transaction TXN-D092DCE1 rejected for 4123 **** **** 2345: insufficient balance
+2026-12-01T20:50:48.903+05:30  WARN 13049 --- [card-processor] [pool-3-thread-4] c.p.p.service.CardProcessingService      : Transaction TXN-F8B2E7FE rejected for 4123 **** **** 2345: insufficient balance
+2026-12-01T20:50:48.903+05:30  WARN 13049 --- [card-processor] [pool-3-thread-3] c.p.p.service.CardProcessingService      : Transaction TXN-B5550FCF rejected for 4123 **** **** 2345: insufficient balance
+2026-12-01T20:50:48.903+05:30  WARN 13049 --- [card-processor] [pool-3-thread-2] c.p.p.service.CardProcessingService      : Transaction TXN-D132E838 rejected for 4123 **** **** 2345: insufficient balance
+2026-12-01T20:50:48.906+05:30  WARN 13049 --- [card-processor] [           main] c.p.p.service.CardProcessingService      : Transaction TXN-5086245F rejected for 4000 **** **** 9012: card blocked
+2026-12-01T20:50:48.906+05:30  WARN 13049 --- [card-processor] [           main] c.p.p.service.CardProcessingService      : Transaction TXN-A40458DB rejected for 4123 **** **** 2345: insufficient balance
+2026-12-01T20:50:48.907+05:30  INFO 13049 --- [card-processor] [           main] c.p.p.service.CardProcessingService      : Transaction TXN-997303CC succeeded (withdraw) for 4123 **** **** 2345 amount=200.00
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in com.paytabs.processor.service.CardProcessingServiceTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  2.530 s
+[INFO] Finished at: 2026-12-01T20:50:48+05:30
+[INFO] ------------------------------------------------------------------------

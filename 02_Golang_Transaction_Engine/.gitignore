@@ -1,0 +1,24 @@
+# Binaries and build outputs
+/bin/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+server
+paytabs-transaction-engine
+
+# Test and coverage outputs
+*.test
+*.out
+coverage.txt
+
+# OS / IDE files
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Logs
+*.log

@@ -1,0 +1,15 @@
+Server Health Report
+----------------------
+Hostname     : Vishals-MacBook-Air
+Uptime       : 2 days, 10:18
+CPU Usage    : 19%
+Memory Usage : 68%
+Disk Usage   : 57%
+Services
+Nginx        : Not Installed
+Top Processes
+Google Chrome Helper (Aperitif Renderer)
+WhatsApp
+Google Chrome
+Google Chrome Helper (Aperitif Renderer)
+Google Chrome Helper (Aperitif Renderer)
