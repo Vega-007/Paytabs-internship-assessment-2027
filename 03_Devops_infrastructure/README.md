@@ -67,12 +67,13 @@ curl -I http://localhost:8080
 Full stack (Nginx + Node Exporter + Prometheus + Grafana):
 ```bash
 cd 03_Devops_infrastructure/docker
+cp .env.example .env   # Set a strong GF_ADMIN_PASSWORD
 docker compose up -d --build
 ```
 - Nginx Portal: `http://localhost:8080`
-- Node Exporter Metrics: `http://localhost:9100/metrics`
-- Prometheus: `http://localhost:9090`
-- Grafana: `http://localhost:3001` (`admin` / `paytabs-demo`)
+- Node Exporter Metrics (bound to localhost): `http://127.0.0.1:9100/metrics`
+- Prometheus (bound to localhost): `http://127.0.0.1:9090`
+- Grafana (bound to localhost): `http://127.0.0.1:3001` (credentials from `.env`)
 
 ## Note
-I developed and tested the Docker stack, Nginx portal, Node Exporter/Prometheus/Grafana setup, and `healthcheck.sh` locally on macOS + Docker Desktop. The `ufw`/`systemd` scripts (`harden_server.sh`, `setup_nginx.sh`, `setup_monitoring.sh`) are written and syntax-checked (`bash -n`) for Ubuntu 24.04 / Rocky Linux 9.
+I developed and tested the Docker stack, Nginx portal, Node Exporter/Prometheus/Grafana setup, and `healthcheck.sh` locally on macOS + Docker Desktop. Note that the Docker Compose `node_exporter` container reports container/Docker-VM metrics for cross-platform demo purposes, whereas `scripts/setup_monitoring.sh` installs `node_exporter` as a `systemd` service on Ubuntu 24.04 / Rocky Linux 9 to monitor actual Linux host metrics and `nginx`/`ssh`/`rsyslog` units. The `ufw`/`systemd` scripts (`harden_server.sh`, `setup_nginx.sh`, `setup_monitoring.sh`) are written and syntax-checked (`bash -n`), but were not executed on a live Ubuntu VM.

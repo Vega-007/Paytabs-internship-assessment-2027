@@ -15,6 +15,17 @@ ADMIN_USER="adminuser"
 APP_USER="appuser"
 ADMIN_PUBKEY="${ADMIN_PUBKEY:-}"
 
+if [[ -z "${ADMIN_PUBKEY}" ]]; then
+  echo "ERROR: ADMIN_PUBKEY environment variable is required before disabling SSH password auth." >&2
+  echo "Usage: export ADMIN_PUBKEY=\"\$(cat ~/.ssh/id_ed25519.pub)\" && sudo -E ./harden_server.sh" >&2
+  exit 1
+fi
+
+if [[ ! "${ADMIN_PUBKEY}" =~ ^(ssh-ed25519|ssh-rsa|ecdsa-sha2-nistp[0-9]+|sk-ssh-ed25519@openssh\.com)[[:space:]]+[A-Za-z0-9+/=]+ ]]; then
+  echo "ERROR: ADMIN_PUBKEY does not look like a valid OpenSSH public key." >&2
+  exit 1
+fi
+
 log() {
   printf '[%s] %s\n' "$(date -u +'%Y-%m-%dT%H:%M:%SZ')" "$*"
 }
@@ -88,7 +99,12 @@ EOF
   log "Configured password complexity policy in /etc/security/pwquality.conf.d/99-paytabs-policy.conf"
 fi
 
-# 4. SSHD Hardening (Disable direct root login & password auth)
+# 4. SSHD Hardening (Disable direct root login & password auth only after key is verified)
+if [[ ! -s "${AUTH_KEYS}" ]]; then
+  echo "ERROR: ${AUTH_KEYS} is empty; refusing to disable SSH password authentication." >&2
+  exit 1
+fi
+
 mkdir -p /etc/ssh/sshd_config.d
 cat <<'EOF' > /etc/ssh/sshd_config.d/99-hardening.conf
 PermitRootLogin no
@@ -110,9 +126,8 @@ elif systemctl is-active --quiet sshd; then
 fi
 log "Validated and reloaded SSH daemon configuration"
 
-# 5. Firewall Configuration (Allow only SSH 22, HTTP 80, HTTPS 443)
+# 5. Firewall Configuration (Allow only SSH 22, HTTP 80, HTTPS 443 without wiping existing rules)
 if command -v ufw >/dev/null 2>&1; then
-  ufw --force reset
   ufw default deny incoming
   ufw default allow outgoing
   ufw allow 22/tcp comment 'SSH'

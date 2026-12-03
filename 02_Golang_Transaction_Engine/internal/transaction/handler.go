@@ -32,6 +32,7 @@ func (h *Handler) ProcessTransaction(w http.ResponseWriter, r *http.Request) {
 
 	var req Request
 	dec := json.NewDecoder(r.Body)
+	dec.DisallowUnknownFields()
 	if err := dec.Decode(&req); err != nil {
 		writeJSON(w, http.StatusBadRequest, Response{
 			Status:   StatusFailed,

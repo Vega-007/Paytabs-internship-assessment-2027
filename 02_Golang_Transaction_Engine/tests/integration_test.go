@@ -339,6 +339,11 @@ func TestTransactionInputValidation(t *testing.T) {
 			wantRespCode: "INVALID_REQUEST",
 		},
 		{
+			name:         "unknown json field rejected",
+			body:         `{"cardNumber":"4123456789012345","pin":"1234","type":"withdraw","amount":10,"extra":"field"}`,
+			wantRespCode: "INVALID_REQUEST",
+		},
+		{
 			name:         "empty body",
 			body:         ``,
 			wantRespCode: "INVALID_REQUEST",

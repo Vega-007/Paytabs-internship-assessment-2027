@@ -53,7 +53,7 @@ func TestGenerateTransactionID(t *testing.T) {
 		if err != nil {
 			t.Fatalf("GenerateTransactionID() unexpected error: %v", err)
 		}
-		if !strings.HasPrefix(id, "TXN-") || len(id) != 16 {
+		if !strings.HasPrefix(id, "TXN-") || len(id) != 36 {
 			t.Fatalf("unexpected transaction ID format: %q", id)
 		}
 		if _, dup := seen[id]; dup {

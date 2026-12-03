@@ -12,7 +12,7 @@ services:
     image: prom/node-exporter:v1.8.2
     container_name: paytabs-node-exporter
     ports:
-      - "9100:9100"
+      - "127.0.0.1:9100:9100"
     restart: unless-stopped
 
   prometheus:
@@ -22,7 +22,7 @@ services:
       - ../configs/monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
       - ../configs/monitoring/alert_rules.yml:/etc/prometheus/alert_rules.yml:ro
     ports:
-      - "9090:9090"
+      - "127.0.0.1:9090:9090"
     depends_on:
       - node_exporter
     restart: unless-stopped
@@ -31,14 +31,14 @@ services:
     image: grafana/grafana:11.3.1
     container_name: paytabs-grafana
     environment:
-      - GF_SECURITY_ADMIN_USER=admin
-      - GF_SECURITY_ADMIN_PASSWORD=paytabs-demo
+      - GF_SECURITY_ADMIN_USER=${GF_ADMIN_USER:-admin}
+      - GF_SECURITY_ADMIN_PASSWORD=${GF_ADMIN_PASSWORD:?Set GF_ADMIN_PASSWORD in .env or environment}
     volumes:
       - ../configs/monitoring/grafana-datasource.yml:/etc/grafana/provisioning/datasources/datasource.yml:ro
       - ../configs/monitoring/grafana-dashboard-provider.yml:/etc/grafana/provisioning/dashboards/provider.yml:ro
       - ../configs/monitoring/grafana-dashboard.json:/etc/grafana/provisioning/dashboards/paytabs-linux-overview.json:ro
     ports:
-      - "3001:3000"
+      - "127.0.0.1:3001:3000"
     depends_on:
       - prometheus
     restart: unless-stopped

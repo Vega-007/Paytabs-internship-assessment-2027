@@ -36,9 +36,9 @@ func VerifyPIN(pin string, storedHash string) bool {
 }
 
 // GenerateTransactionID generates a cryptographically random transaction
-// identifier formatted as "TXN-<12 hex chars>".
+// identifier formatted as "TXN-<32 hex chars>" using 16 random bytes.
 func GenerateTransactionID() (string, error) {
-	buf := make([]byte, 6)
+	buf := make([]byte, 16)
 	if _, err := rand.Read(buf); err != nil {
 		return "", fmt.Errorf("generate random transaction id: %w", err)
 	}

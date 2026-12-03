@@ -1,5 +1,7 @@
 # Requirement 4: Network & Service Troubleshooting Report
 
+> **Note**: This document is a structured troubleshooting & Root Cause Analysis (RCA) playbook demonstrating the diagnostic workflow on an Ubuntu/Nginx host (documented scenario, not captured from a live Ubuntu VM).
+
 ## 1. Problem Statement
 Users and monitoring alerts report that the hosted web portal (`http://paytabs-app.local` / `http://<server-ip>`) is unreachable and returns connection timeouts or `ERR_CONNECTION_REFUSED` from client browsers.
 
